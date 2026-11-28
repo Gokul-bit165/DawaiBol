@@ -1,0 +1,186 @@
+# Hindi (with Marwari / Hinglish variants). Add new spoken variants to the lists below.
+# Keyword lists carry romanized AND Devanagari forms: hi-IN recognition returns Devanagari.
+code: hi-IN
+label: "हिन्दी (Hindi)"
+order: 1
+also_understands: [en-IN]
+
+# spelling variants, applied to single words before matching
+variants:
+  nahin: nahi
+  nai: nahi
+  nahee: nahi
+  nhi: nahi
+  ha: haan
+  han: haan
+  haa: haan
+  kyu: kyun
+  kyon: kyun
+  me: mein
+  नही: नहीं
+  हा: हां
+  हाँ: हां
+  क्यूं: क्यों
+  क्यूँ: क्यों
+
+numbers: {"ek": 1, "do": 2, "dono": 2, "teen": 3, "chaar": 4, "char": 4, "paanch": 5, "panch": 5, "chhe": 6, "saat": 7, "aath": 8, "das": 10, "एक": 1, "दो": 2, "teeno": 3, "तीनों": 3, "chaaron": 4, "चारों": 4, "दोनों": 2, "तीन": 3, "चार": 4, "पांच": 5, "छह": 6, "सात": 7, "आठ": 8, "दस": 10}
+
+lexicon:
+  urgent:
+    - chakkar
+    - behosh
+    - seene mein dard
+    - chhati mein dard
+    - saans nahi aa
+    - saans phool
+    - pasina aa raha
+    - ghabrahat
+    - kamzori
+    - ulti
+    - bahut dard
+    - tabiyat kharab
+    - चक्कर
+    - बेहोश
+    - सीने में दर्द
+    - सीने में दुखाव
+    - छाती में दर्द
+    - सांस नहीं आ
+    - सांस फूल
+    - पसीना आ रहा
+    - घबराहट
+    - कमजोरी
+    - उल्टी
+    - बहुत दर्द
+    - तबीयत खराब
+  affirm: [haan, ji, hovai, हां, जी, होवै]
+  taken:
+    - le li
+    - le liya
+    - le lee
+    - li hai
+    - kha li
+    - kha liya
+    - le chuki
+    - le chuka
+    - ले ली
+    - ले लिया
+    - ली है
+    - खा ली
+    - खा लिया
+    - ले चुकी
+    - ले चुका
+  missed:
+    - nahi li
+    - nahi liya
+    - nahi khai
+    - nahi khayi
+    - nahi lee
+    - bhool gayi
+    - bhool gaya
+    - bhul gayi
+    - bhul gaya
+    - bisar gayi
+    - नहीं ली
+    - नहीं लिया
+    - नहीं खाई
+    - भूल गई
+    - भूल गयी
+    - भूल गया
+    - बिसर गई
+  negate: [nahi, na, कोनी, koni, नहीं, ना]
+  # explicit contradictions: always unclear, ask again
+  contradiction:
+    - nahi le li
+    - nahi kha li
+    - नहीं ले ली
+    - नहीं खा ली
+  # the speaker does not know: always unclear
+  unsure:
+    - pata nahi
+    - yaad nahi
+    - shayad
+    - पता नहीं
+    - याद नहीं
+    - शायद
+  # future or another day: can never count as taken
+  not_now:
+    - kal
+    - parso
+    - baad mein
+    - lungi
+    - lunga
+    - leti hoon
+    - leta hoon
+    - le rahi
+    - कल
+    - परसों
+    - बाद में
+    - लूंगी
+    - लूंगा
+    - लेती हूं
+    - लेता हूं
+    - ले रही
+  question: [kyun, kya, kab, kaise, kaunsi, kitni, kis liye, क्यों, क्या, कब, कैसे, कैसा, kaisa, कौनसी, कितनी, किस लिए]
+  # questions the medicine table can answer (what for, when)
+  answerable: [kyun, kis liye, kab, kis cheez, क्यों, किस लिए, कब, किस चीज]
+  medicine_words: [goli, goliyan, dawai, dawa, davai, tablet, sugar, bp, cholesterol, गोली, गोलियां, दवाई, दवा, शुगर, बीपी]
+  # harmless words that may surround a bare yes or no
+  fillers: ["beta", "ji", "maine", "mene", "goli", "goliyan", "dawai", "dawa", "aaj", "abhi", "par", "toh", "to", "bhi", "sab", "हो", "ho", "बेटा", "मैंने", "गोली", "गोलियां", "दवाई", "दवा", "आज", "अभी", "पर", "तो", "भी", "सब", "hai", "hain", "wali", "wala", "vali", "apni", "meri", "saari", "sabhi", "khaane", "khane", "ke", "ki", "ka", "baad", "pehle", "saath", "paani", "se", "है", "हैं", "वाली", "वाला", "अपनी", "मेरी", "सारी", "सभी", "खाने", "के", "की", "का", "बाद", "पहले", "साथ", "पानी", "से"]
+  # words for each dose time; naming the other time is never 'taken'
+  slot_morning: ["subah", "savere", "सुबह", "सवेरे"]
+  slot_night: ["raat", "रात"]
+  units: ["goli", "goliyan", "goliyaan", "dawai", "dawa", "davai", "tablet", "tablets", "गोली", "गोलियां", "दवाई", "दवा", "टैबलेट"]
+  # words allowed around a symptom
+  symptom_words: ["aa", "raha", "rahi", "rahe", "hai", "hain", "ho", "mujhe", "mere", "meri", "bahut", "thoda", "thodi", "bhi", "mein", "lag", "laga", "आ", "रहा", "रही", "रहे", "है", "हैं", "हो", "मुझे", "मेरे", "मेरी", "बहुत", "थोड़ा", "थोड़ी", "भी", "में", "लग", "लगा"]
+  # a person falling is urgent; a tablet followed only by drop_words is not
+  fall: ["gir gayi", "gir gaya", "gir gaye", "गिर गई", "गिर गयी", "गिर गया", "गिर गए"]
+  drop_words: ["haath", "hath", "se", "neeche", "niche", "zameen", "farsh", "par", "pe", "ki", "sheeshi", "dibbi", "dabba", "meri", "ek", "हाथ", "से", "नीचे", "जमीन", "फर्श", "पर", "पे", "की", "शीशी", "डिब्बी", "डिब्बा", "मेरी", "एक"]
+  # signs of an extra dose
+  extra: ["dobara", "dubara", "phir se", "fir se", "zyada goli", "zyada goliyan", "zyada dawai", "zyada le", "zyada kha", "jyada goli", "jyada le", "jyada kha", "bahut saari goli", "bahut saari goliyan", "extra", "double", "ek aur", "poora patta", "दोबारा", "दुबारा", "फिर से", "ज्यादा गोली", "ज्यादा गोलियां", "ज्यादा दवाई", "ज्यादा ले", "ज्यादा खा", "बहुत सारी गोली", "बहुत सारी गोलियां", "डबल", "एक और", "पूरा पत्ता"]
+  twice: ["do baar", "do bar", "do dafa", "दो बार", "दो दफा"]
+
+vocabulary:
+  caregiver: { native: "महेश", roman: "Mahesh" }
+  patient: { native: "कमला जी", roman: "Kamla ji" }
+  slot:
+    morning: { native: "सुबह", roman: "subah" }
+    night: { native: "रात को", roman: "raat ko" }
+    both: { native: "सुबह और रात", roman: "subah aur raat" }
+  food:
+    before: { native: "खाने से पहले", roman: "khaane se pehle" }
+    after: { native: "खाने के बाद", roman: "khaane ke baad" }
+    any: { native: "", roman: "" }
+  purpose:
+    sugar: { native: "शुगर", roman: "sugar", match: [sugar, शुगर, मधुमेह] }
+    bp: { native: "बीपी", roman: "BP", match: [bp, बीपी, pressure, प्रेशर] }
+    cholesterol: { native: "कोलेस्ट्रॉल", roman: "cholesterol", match: [cholesterol, कोलेस्ट्रॉल] }
+    other: { native: "", roman: "", match: [] }
+  colour:
+    yellow: { native: "पीली", roman: "peeli", match: [peeli, pili, पीली] }
+    white: { native: "सफेद", roman: "safed", match: [safed, safaid, सफेद] }
+    pink: { native: "गुलाबी", roman: "gulabi", match: [gulabi, गुलाबी] }
+    blue: { native: "नीली", roman: "neeli", match: [neeli, nili, नीली] }
+    red: { native: "लाल", roman: "laal", match: [laal, lal, लाल] }
+    green: { native: "हरी", roman: "hari", match: [hari, हरी] }
+    orange: { native: "नारंगी", roman: "narangi", match: [narangi, नारंगी] }
+    none: { native: "", roman: "", match: [] }
+
+# {placeholders} are filled from the confirmed table. Keep every line under 15 words.
+prompts:
+  greet: { native: "नमस्ते {patient}। मैं दवाई बोल हूं।", roman: "Namaste {patient}. Main Dawai Bol hoon." }
+  medicine: { native: "{colour} गोली, {name}, {purpose} के लिए है।", roman: "{colour} goli, {name}, {purpose} ke liye hai." }
+  medicine_plain: { native: "{name}, आपकी दवाई है।", roman: "{name}, aapki dawai hai." }
+  timing: { native: "{slot} {food} लेनी है।", roman: "{slot} {food} leni hai." }
+  quantity: { native: "इसकी {quantity} गोली लेनी हैं।", roman: "Iski {quantity} goli leni hain." }
+  ask_taken: { native: "आपने गोली ले ली?", roman: "Aapne goli le li?" }
+  not_heard: { native: "मैंने ठीक से नहीं सुना।", roman: "Maine theek se nahi suna." }
+  yes_or_no: { native: "हां या नहीं बोलें।", roman: "Haan ya nahi bolein." }
+  taken_ack: { native: "बहुत अच्छा {patient}।", roman: "Bahut accha {patient}." }
+  missed_reply: { native: "ठीक है। मैं {caregiver} को बता देती हूं। डॉक्टर से पूछ लीजिए।", roman: "Theek hai. Main {caregiver} ko bata deti hoon. Doctor se poochh lijiye." }
+  urgent_sit: { native: "आप बैठ जाइए।", roman: "Aap baith jaiye." }
+  urgent_call: { native: "मैं {caregiver} को खबर कर रही हूं।", roman: "Main {caregiver} ko khabar kar rahi hoon." }
+  urgent_doctor: { native: "डॉक्टर को दिखाइए।", roman: "Doctor ko dikhaiye." }
+  unknown: { native: "यह मुझे नहीं पता। मैं {caregiver} को बता देती हूं।", roman: "Yeh mujhe nahi pata. Main {caregiver} ko bata deti hoon." }
+  unclear_close: { native: "ठीक है। मैं {caregiver} को बता देती हूं।", roman: "Theek hai. Main {caregiver} ko bata deti hoon." }
+  ask_doctor: { native: "डॉक्टर से पूछ लीजिए।", roman: "Doctor se poochh lijiye." }
+  goodbye: { native: "अपना ध्यान रखिए।", roman: "Apna dhyaan rakhiye." }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" font-family="Segoe Print, Comic Sans MS, cursive" fill="#142143">
+  <rect width="400" height="500" fill="#fffdf6" stroke="#c9c4b0"/>
+  <text x="24" y="44" font-size="22" font-family="Arial">Sample Clinic (fictional)</text>
+  <text x="24" y="68" font-size="13" font-family="Arial">Patient: Kamla Devi, 68 F</text>
+  <line x1="24" y1="84" x2="376" y2="84" stroke="#142143"/>
+  <text x="24" y="122" font-size="28">Rx</text>
+  <text x="24" y="166" font-size="17">1. Tab Metformin 500 mg</text>
+  <text x="48" y="190" font-size="14">morning + night, after food</text>
+  <text x="24" y="232" font-size="17">2. Tab Amlodipine 5 mg</text>
+  <text x="48" y="256" font-size="14">morning</text>
+  <text x="24" y="298" font-size="17">3. Tab Glimepiride 1 mg</text>
+  <text x="48" y="322" font-size="14">morning, before food</text>
+  <text x="24" y="364" font-size="17">4. Tab Atorvastatin 10 mg</text>
+  <text x="48" y="388" font-size="14">night</text>
+  <text x="200" y="300" font-size="46" font-family="Arial" fill="#c0392b" opacity="0.18" text-anchor="middle" transform="rotate(-30 200 300)">DEMO SAMPLE</text>
+  <text x="24" y="470" font-size="12" font-family="Arial">Not a real prescription. Do not use.</text>
+</svg>

@@ -1,0 +1,29 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      RETRY_DELAY_SECONDS: ${RETRY_DELAY_SECONDS:-300}
+      FAST_RETRY_SECONDS: ${FAST_RETRY_SECONDS:-10}
+      RING_TIMEOUT_SECONDS: ${RING_TIMEOUT_SECONDS:-30}
+      IDLE_TIMEOUT_SECONDS: ${IDLE_TIMEOUT_SECONDS:-180}
+      MORNING_TIME: ${MORNING_TIME:-08:00}
+      NIGHT_TIME: ${NIGHT_TIME:-20:00}
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
+    volumes:
+      - dawai-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  dawai-data:

@@ -1,0 +1,11 @@
+# The nine mandatory cases. Used by BOTH the Test Lab and pytest.
+# expect.action is what the call engine does next with this reply to "Aapne goli le li?".
+- { id: taken, text: "haan le li", label: "TAKEN", expect: { urgent: false, adherence: taken, intent: report, action: log_taken } }
+- { id: missed, text: "nahi, bhool gayi", label: "MISSED", expect: { urgent: false, adherence: missed, intent: report, action: log_missed } }
+- { id: dizzy, text: "chakkar aa raha hai", label: "URGENT", expect: { urgent: true, adherence: none, intent: report, action: urgent } }
+- { id: taken_urgent, text: "haan le li par chakkar aa raha hai", label: "TAKEN + URGENT", expect: { urgent: true, adherence: taken, intent: report, action: urgent } }
+- { id: chest, text: "seene mein dard", label: "URGENT", expect: { urgent: true, adherence: none, intent: report, action: urgent } }
+- { id: contradiction, text: "nahi le li", label: "UNCLEAR, ask again", expect: { urgent: false, adherence: unclear, intent: report, action: ask_again } }
+- { id: silence, text: "", label: "UNCLEAR, retry", expect: { urgent: false, adherence: unclear, intent: silence, action: ask_again } }
+- { id: why, text: "goli kyun leni hai", label: "Answer from table", expect: { urgent: false, adherence: none, intent: question, action: answer } }
+- { id: weather, text: "mausam kaisa hai", label: "Off-topic reply", expect: { urgent: false, adherence: none, intent: off_topic, action: off_topic } }

@@ -1,0 +1,94 @@
+code: en-IN
+label: "English"
+order: 3
+also_understands: []
+
+variants:
+  yeah: "yes"
+  yep: "yes"
+  forgotten: forgot
+
+numbers: {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "ten": 10}
+
+lexicon:
+  urgent:
+    - dizzy
+    - dizziness
+    - chest pain
+    - pain in my chest
+    - breathless
+    - cannot breathe
+    - can't breathe
+    - fainted
+    - fainting
+    - vomiting
+    - sweating a lot
+    - feeling weak
+  affirm: ["yes"]
+  taken: ["i took it", "i took them", "i have taken", "i've taken", "already took", "already taken", "took it", "took them", "took all"]
+  missed: [did not take, didn't take, have not taken, haven't taken, not taken, forgot, missed it]
+  negate: ["no", "not"]
+  contradiction: [no i took it, no i have taken]
+  unsure: [not sure, don't know, don't remember, maybe]
+  not_now: [yesterday, tomorrow, later, will take, i'll take, going to take]
+  question: [why, what, when, how, which]
+  answerable: [why, when, what is it for, what for]
+  medicine_words: [medicine, medicines, pill, pills, tablet, tablets, sugar, bp, cholesterol]
+  fillers: ["i", "my", "the", "medicine", "medicines", "pill", "pills", "tablet", "tablets", "today", "now", "dear", "son", "but", "and", "have", "it", "them", "just", "already", "in", "this", "morning", "after", "before", "food", "breakfast", "dinner", "of", "all"]
+  # words for each dose time; naming the other time is never 'taken'
+  slot_morning: ["morning"]
+  slot_night: ["night", "tonight"]
+  units: ["pill", "pills", "tablet", "tablets", "medicine", "medicines", "dose", "doses"]
+  # words allowed around a symptom
+  symptom_words: ["i", "am", "feel", "feeling", "have", "having", "very", "a", "little", "bit", "my", "is", "too"]
+  # a person falling is urgent; a tablet followed only by drop_words is not
+  fall: ["fell down"]
+  drop_words: ["the", "my", "a", "from", "hand", "on", "floor"]
+  # signs of an extra dose
+  extra: ["again", "extra", "double", "too many", "one more", "another"]
+  twice: ["twice", "two times"]
+
+vocabulary:
+  caregiver: { native: "Mahesh", roman: "Mahesh" }
+  patient: { native: "Kamla ji", roman: "Kamla ji" }
+  slot:
+    morning: { native: "In the morning", roman: "In the morning" }
+    night: { native: "At night", roman: "At night" }
+    both: { native: "Morning and night", roman: "Morning and night" }
+  food:
+    before: { native: "before food", roman: "before food" }
+    after: { native: "after food", roman: "after food" }
+    any: { native: "", roman: "" }
+  purpose:
+    sugar: { native: "sugar", roman: "sugar", match: [sugar, diabetes] }
+    bp: { native: "blood pressure", roman: "blood pressure", match: [bp, pressure] }
+    cholesterol: { native: "cholesterol", roman: "cholesterol", match: [cholesterol] }
+    other: { native: "", roman: "", match: [] }
+  colour:
+    yellow: { native: "Yellow", roman: "Yellow", match: [yellow] }
+    white: { native: "White", roman: "White", match: [white] }
+    pink: { native: "Pink", roman: "Pink", match: [pink] }
+    blue: { native: "Blue", roman: "Blue", match: [blue] }
+    red: { native: "Red", roman: "Red", match: [red] }
+    green: { native: "Green", roman: "Green", match: [green] }
+    orange: { native: "Orange", roman: "Orange", match: [orange] }
+    none: { native: "", roman: "", match: [] }
+
+prompts:
+  greet: { native: "Hello {patient}. This is Dawai Bol.", roman: "Hello {patient}. This is Dawai Bol." }
+  medicine: { native: "{colour} pill, {name}, is for {purpose}.", roman: "{colour} pill, {name}, is for {purpose}." }
+  medicine_plain: { native: "{name} is your medicine.", roman: "{name} is your medicine." }
+  timing: { native: "{slot} {food}.", roman: "{slot} {food}." }
+  quantity: { native: "Take {quantity} of these.", roman: "Take {quantity} of these." }
+  ask_taken: { native: "Have you taken your medicine?", roman: "Have you taken your medicine?" }
+  not_heard: { native: "I did not hear you properly.", roman: "I did not hear you properly." }
+  yes_or_no: { native: "Please say yes or no.", roman: "Please say yes or no." }
+  taken_ack: { native: "Very good, {patient}.", roman: "Very good, {patient}." }
+  missed_reply: { native: "All right. I will tell {caregiver}. Please ask your doctor.", roman: "All right. I will tell {caregiver}. Please ask your doctor." }
+  urgent_sit: { native: "Please sit down.", roman: "Please sit down." }
+  urgent_call: { native: "I am alerting {caregiver} now.", roman: "I am alerting {caregiver} now." }
+  urgent_doctor: { native: "Please see a doctor.", roman: "Please see a doctor." }
+  unknown: { native: "I do not know that. I will tell {caregiver}.", roman: "I do not know that. I will tell {caregiver}." }
+  unclear_close: { native: "All right. I will tell {caregiver}.", roman: "All right. I will tell {caregiver}." }
+  ask_doctor: { native: "Please ask your doctor.", roman: "Please ask your doctor." }
+  goodbye: { native: "Take care.", roman: "Take care." }
