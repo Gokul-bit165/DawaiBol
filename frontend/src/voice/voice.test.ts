@@ -59,8 +59,9 @@ describe("recognizer", () => {
   });
 
   it("treats no-speech and an empty session as silence", async () => {
-    expect(await run((r) => r.onerror({ error: "no-speech" }))).toEqual({ kind: "silence" });
-    expect(await run((r) => r.onend())).toEqual({ kind: "silence" });
+    const silence = { kind: "silence", heardSound: false };
+    expect(await run((r) => r.onerror({ error: "no-speech" }))).toEqual(silence);
+    expect(await run((r) => r.onend())).toEqual(silence);
   });
 
   it("surfaces real errors instead of treating them as an answer", async () => {
@@ -74,7 +75,7 @@ describe("recognizer", () => {
     vi.useFakeTimers();
     const pending = listen("hi-IN", () => {}, fake(() => {}), 1000).result;
     await vi.advanceTimersByTimeAsync(3100);
-    expect(await pending).toEqual({ kind: "silence" });
+    expect(await pending).toEqual({ kind: "silence", heardSound: false });
   });
 });
 

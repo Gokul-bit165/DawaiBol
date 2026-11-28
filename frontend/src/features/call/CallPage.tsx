@@ -4,6 +4,7 @@ import { api } from "../../api/client";
 import type { Dashboard, Slot } from "../../api/types";
 import { BlisterStrip, useLanguages } from "../../components/medicine";
 import { Transcript } from "../../components/transcript";
+import { MicrophoneStatus, VoiceLog } from "../../components/voice";
 import {
   Button, CheckRow, errorText, Field, inputClass, Notice, PageHeader, Section, Segmented,
   StatusPill, VoiceDisclosure,
@@ -15,12 +16,12 @@ import { canRecognize } from "../../voice/engine";
 import { indiaTime } from "../dashboard/summary";
 import { EXAMPLES } from "../examples";
 import { CallStage } from "./CallStage";
-import { useCall } from "./useCall";
+import { useCall, type SpeechRate } from "./useCall";
 
 export default function CallPage() {
   const { t } = useI18n();
   const controller = useCall();
-  const { call, phase, engaged, error, micProblem, useMic, voice, setUseMic, start, reply } = controller;
+  const { call, phase, engaged, error, micProblem, useMic, voice, unsent, rate, setUseMic, setRate, sendAgain, start, reply } = controller;
   const [params] = useSearchParams();
   const languages = useLanguages();
   const [language, setLanguage] = useState("hi-IN");
@@ -50,6 +51,13 @@ export default function CallPage() {
   const medications = board?.prescription.medications.filter((m) => m[shownSlot]) ?? [];
   const transcript = board?.calls.find((c) => c.id === call?.id)?.transcript ?? [];
   const micKey = `mic_${micProblem}`;
+  const speed = (
+    <div>
+      <p className="mb-1 text-sm font-semibold text-ink-2">{t("speechSpeed")}</p>
+      <Segmented<SpeechRate> label={t("speechSpeed")} value={rate} onChange={setRate}
+        options={(["slow", "normal", "fast"] as const).map((value) => ({ value, label: t(`speed_${value}`) }))} />
+    </div>
+  );
 
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
@@ -94,7 +102,14 @@ export default function CallPage() {
           )}
 
           {micProblem && <Notice tone="warn">{t(micKey in strings ? (micKey as Key) : "mic_other")}</Notice>}
+          {unsent && (
+            <Notice tone="warn">
+              <p>{t("notSent", { text: `“${unsent.text}”` })}</p>
+              <Button variant="secondary" size="sm" className="mt-2" onClick={() => sendAgain()}>{t("sendAgain")}</Button>
+            </Notice>
+          )}
           {voice?.status === "fallback" && <Notice tone="warn">{t("voiceFallback")}</Notice>}
+          {voice?.voiceName && <p className="text-xs text-ink-3">{t("voiceUsed", { name: voice.voiceName })}</p>}
           {(voice?.status === "none" || voice?.failed) && <Notice tone="warn">{t("voiceFailed")}</Notice>}
           {call?.slot_already_taken && active && <Notice tone="warn">{t("alreadyTaken")}</Notice>}
         </div>
@@ -119,11 +134,16 @@ export default function CallPage() {
                   <CheckRow label={t("useMic")} checked={useMic} disabled={!canRecognize()} onChange={setUseMic} />
                   <CheckRow label={t("fastRetry")} checked={fastRetry} onChange={setFastRetry} />
                 </div>
+                {useMic && <MicrophoneStatus />}
+                {speed}
               </div>
             </Section>
           )}
           {active && (
-            <CheckRow label={t("useMic")} checked={useMic} disabled={!canRecognize()} onChange={setUseMic} />
+            <div className="space-y-3">
+              <CheckRow label={t("useMic")} checked={useMic} disabled={!canRecognize()} onChange={setUseMic} />
+              {speed}
+            </div>
           )}
 
           {heard && (
@@ -144,7 +164,7 @@ export default function CallPage() {
                   </div>
                   <p className="mt-2 text-ink-2">
                     {reasonText(t, heard.classification.reason)}
-                    {call?.low_confidence && ` · ${t("tooLowConfidence")}`}
+                    {call?.low_confidence && ` · ${t(heard.confidence === null ? "noConfidence" : "tooLowConfidence")}`}
                   </p>
                 </>
               )}
@@ -165,8 +185,9 @@ export default function CallPage() {
             )}
           </Section>
 
-          <div className="order-2">
+          <div className="order-2 space-y-3">
             <VoiceDisclosure />
+            <VoiceLog />
           </div>
         </div>
       </div>

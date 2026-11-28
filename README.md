@@ -24,6 +24,8 @@ Use **desktop Chrome** and allow the microphone. Open it as `localhost`: browser
 | --- | --- | --- |
 | ![Call screen](docs/screenshots/call.png) | ![Prescription check](docs/screenshots/prescription-check.png) | ![Weekly report](docs/screenshots/report.png) |
 
+To run it on another computer and test with a microphone, follow [docs/TESTING.md](docs/TESTING.md).
+
 ## Screens
 
 | Screen | What it does |
@@ -88,9 +90,19 @@ Limits: the keyword lists are small and **have not been tested with real patient
 | Classifying the reply (taken, missed, urgent, unclear) | Fixed rules in this app's FastAPI server, on your machine under Docker. It receives text, not audio. |
 | Spoken replies (text to speech) | The browser's SpeechSynthesis API. Which voices exist depends on the browser and device; some browser voices also need internet. |
 
+**Hands-free calls.** After **Answer**, the app speaks, listens, sends what it heard and speaks again. No button is needed between turns. **Answer now** skips the spoken lines, and the speaking speed can be changed.
+
+**Known limit: confidence scores.** A dose is recorded from speech only when the browser reports a confidence of at least 0.5. In testing with synthetic audio, Chrome returned no score at all, so "yes" and "no" were not recorded (urgent words still alerted). Whether a real microphone returns a score has not been tested. Typed replies are not affected.
+
+**If the microphone does not work**
+
+1. The call setup screen says whether a microphone is connected. Connect one or a headset, and select it as the input in your system settings.
+2. Allow the microphone for `localhost` in the browser's address bar.
+3. Open **Voice details** on the Call or Test Lab screen to see exactly what the browser reported.
+
 Fallbacks:
 
-- **Typed input** is available when the microphone is off, denied or unsupported (for example Firefox), or recognition fails.
+- **Typed input** is available when the microphone is off, missing, denied or unsupported (for example Firefox), or recognition fails. A failure sends nothing and records nothing.
 - If the device has no voice for a language, the romanized text is read by an English voice and a warning is shown. The prompt text is always on screen.
 
 No API keys are needed. Internet is also needed the first time, to download the Docker images and packages.

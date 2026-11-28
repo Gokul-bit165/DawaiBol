@@ -10,23 +10,25 @@ What has been tested, and what has not. Last run: 28 November 2026.
 - Safety rules tying "taken" to the dose asked, extra-dose detection, dropped tablet versus fall
 - Voice and internet disclosures; labelled simulations
 - Docker Compose with nginx, FastAPI and SQLite
+- Hands-free call turns, microphone check, speaking speed, voice details log
 
 ## Automated tests
 
 | Check | Result |
 | --- | --- |
 | `pytest` (classifier, safety regressions, call engine, API) | 279 passed |
-| `vitest` (speech adapters, translations, summaries) | 17 passed |
+| `vitest` (speech lifecycle with fake engines, translations, summaries) | 39 passed |
 | `tsc --noEmit` and `vite build` | passed |
 
 ## Docker (Windows 11, Docker Desktop)
 
-Built without cache from a copy holding only the repository files.
+Latest build without cache from the project folder; the walkthrough and hands-free scenarios were run against it. Timed runs, restart persistence and the address-change check date from the previous release, whose backend and proxy are unchanged. That release was also built from a fresh clone of the public repository.
 
 | Check | Result |
 | --- | --- |
 | Start with no `.env` and no API keys | passed |
 | Browser walkthrough in headless Chrome | 56 of 56 checks passed, no console errors |
+| Hands-free scenarios with **stand-in** speech and microphone | 24 of 24 passed |
 | Horizontal overflow, 3 languages x 360, 768 and 1360 px x 5 screens | none |
 | Automated accessibility check (axe, WCAG A and AA), initial screen states | no violations |
 | Weekly report as PDF | one page |
@@ -36,9 +38,32 @@ Built without cache from a copy holding only the repository files.
 
 The browser walkthrough and timing scripts are not part of the repository. The walkthrough uses typed replies and **stand-in speech objects**, not a real microphone. The accessibility check does not cover dialogs, drafts, results or notifications.
 
+## Speech: what was actually tried
+
+On a plain `http` network address the browser blocks the microphone; the app now says so and points to `localhost`.
+
+Chrome 158 on a PC with **no microphone**. These are not microphone tests.
+
+**Real recognition service, synthetic English audio** (a computer voice fed into the recogniser):
+
+| Said | Heard | Confidence | Result |
+| --- | --- | --- | --- |
+| Yes, I took it. | nothing | none | unclear, caregiver alerted |
+| No, I forgot. | no I forgot | none | unclear, caregiver alerted |
+| I feel dizzy. | I feel dizzy | none | **urgent alert** |
+| I took it twice. | I took a twice | none | unclear, no immediate extra-dose alert |
+
+- No result carried a confidence score, so no dose was recorded as taken or missed. This may differ with a real microphone.
+- "I took a twice" shows that a misheard verb can lose the extra-dose detection.
+
+**No microphone, nothing faked:** the setup screen warns, answering shows that the microphone is not working, and the call continues by typing.
+
+**Voices listed by an automated Chrome and Edge profile:** only English (India) Ravi and Heera. No Hindi or Tamil voice. An everyday browser profile may offer more.
+
 ## Not verified
 
-- [ ] Real microphone recognition in Tamil, Hindi or English
+- [ ] Real microphone recognition in Tamil, Hindi or English (no microphone was available)
+- [ ] Whether a real microphone gives confidence scores
 - [ ] Real audio output, and which voices each browser offers
 - [ ] A full call by voice, end to end
 - [ ] Hindi and Tamil wording and keyword lists reviewed by native speakers (spoken lines and screen text)
@@ -58,7 +83,7 @@ The browser walkthrough and timing scripts are not part of the repository. The w
 
 ## Next for speech
 
-- Measure real recognition in all three languages and record misheard phrases
+- Measure real recognition in all three languages and record misheard phrases and confidence
+- Decide how to treat replies that come with no confidence score
+- Review extra-dose detection when the verb is misheard
 - Check available voices and decide whether recorded audio is needed
-- Check recognition confidence values on real devices
-- Tune timeouts and silence handling

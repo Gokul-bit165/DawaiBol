@@ -112,7 +112,20 @@ RING -> GREET -> LIST_MEDICINES -> ASK_TAKEN -> LISTEN -> CLASSIFY -> TAKEN | MI
 - The retry gap is configurable; the demo option uses seconds and says so on screen.
 - A call rings only while the Call Simulator is open in a browser. An unattended ring counts as no answer.
 
-**Browser speech.** Screens use speech only through `frontend/src/voice/engine.ts`, so the engine can be replaced in one place. The Answer button is the user gesture that unlocks audio. Listening starts after speech ends, so the app does not hear itself; the patient cannot interrupt a prompt. A timer covers recognition that ends without a result.
+**Browser speech.** Screens use speech only through `frontend/src/voice/engine.ts`, so the engine can be replaced in one place.
+
+```
+speaking -> listening -> recognizing -> sending -> speaking (next question or closing line)
+                  |                        |
+                  +-- error -> waiting ----+-- send failed -> waiting, reply kept to send again
+```
+
+- The Answer tap unlocks audio and checks the microphone at once.
+- Listening starts only after speech has finished or been cancelled. **Answer now** cancels it.
+- Short silences restart recognition (up to three sessions) before one `silence` is sent; network and start failures are retried once.
+- Each recognition session resolves once and each turn is submitted once; the server also rejects stale turns.
+- A recognition error sends nothing. Typed input and a retry button are offered; an abandoned call becomes `unclear` and alerts the caregiver.
+- Speech events are kept in the browser tab for troubleshooting.
 
 **Speech recognition is not local.** It uses the browser's Web Speech API, which may send audio to Google's speech service and requires internet.
 

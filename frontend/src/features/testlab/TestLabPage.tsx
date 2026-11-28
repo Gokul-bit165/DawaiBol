@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { api } from "../../api/client";
 import type { Evaluation, TestRun } from "../../api/types";
 import { useLanguages } from "../../components/medicine";
+import { MicrophoneStatus, VoiceLog } from "../../components/voice";
 import {
   Button, EmptyState, errorText, Field, inputClass, Notice, PageHeader, Section, Segmented, Spinner,
   StatusPill, VoiceDisclosure,
@@ -11,7 +12,7 @@ import {
 import { useI18n, type Key } from "../../i18n";
 import { reasonText } from "../../i18n/server";
 import { strings } from "../../i18n/strings";
-import { canRecognize, listen, speakAll, type Listening, type VoiceStatus } from "../../voice/engine";
+import { canRecognize, listenForAnswer, speakAll, type Listening, type VoiceStatus } from "../../voice/engine";
 import { EXAMPLES } from "../examples";
 
 type Heard = { text: string; confidence: number | null; source: "mic" | "typed" };
@@ -69,7 +70,7 @@ function TryReply() {
     }
     setMicProblem(null);
     setBusy("listening");
-    listening.current = listen(language, setText);
+    listening.current = listenForAnswer(language, setText);
     const outcome = await listening.current.result;
     setBusy(null);
     if (outcome.kind === "result") await check(outcome.text.slice(0, 500), "mic", outcome.confidence);
@@ -121,7 +122,7 @@ function TryReply() {
           </div>
         </form>
         <p className="mt-3 text-sm text-ink-3">{t("demoTable")}</p>
-        {!canRecognize() && <div className="mt-3"><Notice tone="warn">{t("mic_unsupported")}</Notice></div>}
+        <div className="mt-3"><MicrophoneStatus /></div>
         {micProblem && <div className="mt-3"><Notice tone="warn">{known(`mic_${micProblem}`, t("mic_other"))}</Notice></div>}
       </Section>
 
@@ -242,6 +243,7 @@ export default function TestLabPage() {
       <div className="space-y-12">
         <TryReply />
         <SafetyCases />
+        <VoiceLog />
         <VoiceDisclosure />
       </div>
     </>

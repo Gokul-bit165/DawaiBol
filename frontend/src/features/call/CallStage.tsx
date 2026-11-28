@@ -10,10 +10,10 @@ import { useI18n, type Key } from "../../i18n";
 import type { Phase, useCall } from "./useCall";
 
 export type Visual =
-  | "idle" | "ringing" | "retry" | "speaking" | "listening" | "saving" | "waiting"
+  | "idle" | "ringing" | "retry" | "speaking" | "listening" | "saving" | "waiting" | "micerror"
   | "taken" | "missed" | "unclear" | "urgent" | "stopped";
 
-export function visualFor(call: CallView | null, phase: Phase): Visual {
+export function visualFor(call: CallView | null, phase: Phase, micFailed = false): Visual {
   if (!call) return "idle";
   if (call.outcome.urgent) return "urgent";
   if (call.state === "ringing") return "ringing";
@@ -22,8 +22,8 @@ export function visualFor(call: CallView | null, phase: Phase): Visual {
   if (call.state === "closed") return (call.outcome.adherence as Visual) ?? "stopped";
   if (call.state === "no_answer" || call.state === "cancelled") return "stopped";
   if (phase === "listening") return "listening";
-  if (phase === "sending") return "saving";
-  return "waiting";
+  if (phase === "sending" || phase === "recognizing") return "saving";
+  return micFailed ? "micerror" : "waiting";
 }
 
 const ORB: Record<Visual, { Icon: typeof Phone; colour: string; motion?: "ripple" | "breathe" | "spin" }> = {
@@ -34,6 +34,7 @@ const ORB: Record<Visual, { Icon: typeof Phone; colour: string; motion?: "ripple
   listening: { Icon: Mic, colour: "bg-white text-brand!", motion: "ripple" },
   saving: { Icon: Loader2, colour: "bg-white/10", motion: "spin" },
   waiting: { Icon: MessageCircle, colour: "bg-white/10" },
+  micerror: { Icon: MicOff, colour: "bg-[#9a5b00]" },
   taken: { Icon: Check, colour: "bg-[#1f8a5c]" },
   missed: { Icon: X, colour: "bg-[#9a5b00]" },
   unclear: { Icon: AlertTriangle, colour: "bg-[#586a63]" },
@@ -56,8 +57,9 @@ export function CallStage({ controller, patientName, onStart }: {
   onStart(): void;
 }) {
   const { t } = useI18n();
-  const { call, phase, line, interim, engaged, useMic, answer, decline, hangUp, listenAgain, replay, silence } = controller;
-  const visual = visualFor(call, phase);
+  const { call, phase, line, interim, engaged, useMic, micProblem, answer, decline, hangUp, listenNow, replay, silence } = controller;
+  const micFailed = Boolean(useMic && micProblem);
+  const visual = visualFor(call, phase, micFailed);
   const { Icon, colour, motion } = ORB[visual];
   const active = call && ["ringing", "listening", "retry_wait"].includes(call.state);
   const inConversation = call?.state === "listening" && engaged && phase !== "sending";
@@ -71,9 +73,10 @@ export function CallStage({ controller, patientName, onStart }: {
     }
     if (call.state === "no_answer") return t("gaveUp");
     if (call.state === "cancelled") return t("cancelled");
-    const live: Partial<Record<Phase, Key>> = { speaking: "speaking", listening: "listening", sending: "saving" };
+    const live: Partial<Record<Phase, Key>> = { speaking: "speaking", listening: "listening", recognizing: "recognizing", sending: "saving" };
     if (live[phase]) return t(live[phase]!);
     if (call.state === "closed") return t("ended");
+    if (visual === "micerror") return t("micStopped");
     return t(engaged ? "waiting" : "inProgress");
   };
 
@@ -101,7 +104,7 @@ export function CallStage({ controller, patientName, onStart }: {
       <p aria-live="polite" className="text-xl font-bold">{status()}</p>
       {result && <p key={result} role="status" className="mt-1 animate-enter text-lg text-white/90">{t(result)}</p>}
 
-      {phase === "listening" && (
+      {(phase === "listening" || phase === "recognizing") && (
         <p className="mt-3 max-w-md rounded-md bg-white/10 px-4 py-2 text-lg" aria-live="polite" lang={call?.language}>
           {interim || <span lang="en">{t("speakNow")}</span>}
         </p>
@@ -132,8 +135,11 @@ export function CallStage({ controller, patientName, onStart }: {
         {inConversation && (
           <>
             <Button variant="stage" icon={<RotateCcw size={18} aria-hidden />} onClick={() => replay()}>{t("repeat")}</Button>
-            {useMic && phase !== "listening" && phase !== "speaking" && (
-              <Button variant="stage" icon={<Mic size={18} aria-hidden />} onClick={() => listenAgain()}>{t("listenAgain")}</Button>
+            {useMic && phase === "speaking" && (
+              <Button variant="stage" icon={<Mic size={18} aria-hidden />} onClick={() => listenNow()}>{t("answerNow")}</Button>
+            )}
+            {useMic && phase === "waiting" && (
+              <Button variant="stage" icon={<Mic size={18} aria-hidden />} onClick={() => listenNow()}>{t(micFailed ? "tryMic" : "listenAgain")}</Button>
             )}
             <Button variant="stage" icon={<MicOff size={18} aria-hidden />} onClick={() => silence()}>{t("staySilent")}</Button>
           </>
