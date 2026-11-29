@@ -158,6 +158,9 @@ def classify(text: str, code: str, languages: Mapping[str, Language],
         concern = "possible_extra" if doubt or (not extra and morning_and_night) else "extra"
     elif (extra or twice) and present("units") and (no_signal or not_now or unsure):
         concern = "possible_extra"
+    elif (extra or twice) and not no_signal and present("took_hint", used):
+        # The "taken" phrase was misheard ("I took a twice"); never logged as taken.
+        concern = "possible_extra"
     elif count is not None and taken:
         expected = _expected(due, referred)
         if expected is None:

@@ -10,7 +10,7 @@ LEXICON_KEYS = (
     "urgent", "affirm", "taken", "missed", "negate", "contradiction",
     "unsure", "not_now", "question", "answerable", "medicine_words", "fillers",
     "slot_morning", "slot_night", "units", "symptom_words", "fall", "drop_words",
-    "extra", "twice",
+    "extra", "twice", "took_hint",
 )
 
 

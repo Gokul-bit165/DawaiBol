@@ -118,6 +118,9 @@ lexicon:
   # signs of an extra dose
   extra: ["மறுபடியும்", "மறுபடி", "திரும்பவும்", "அதிகமா", "அதிக மாத்திரை", "நிறைய மாத்திரை", "marubadiyum", "marubadi", "adhigama", "extra", "double"]
   twice: ["ரெண்டு தடவை", "இரண்டு தடவை", "ரெண்டு வாட்டி", "இரண்டு முறை", "rendu thadava", "rendu vaati"]
+  # past-tense stems that, next to an extra/twice word, flag a possible extra dose
+  # even when the verb ending was misheard. Needs review by a Tamil speaker.
+  took_hint: ["சாப்பிட்ட", "சாப்ட", "போட்ட", "எடுத்த", "saapta", "sapta", "potta", "edutha"]
 
 vocabulary:
   caregiver: { native: "மகேஷ்", roman: "Mahesh" }

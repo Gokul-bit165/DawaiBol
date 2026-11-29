@@ -138,6 +138,9 @@ lexicon:
   # signs of an extra dose
   extra: ["dobara", "dubara", "phir se", "fir se", "zyada goli", "zyada goliyan", "zyada dawai", "zyada le", "zyada kha", "jyada goli", "jyada le", "jyada kha", "bahut saari goli", "bahut saari goliyan", "extra", "double", "ek aur", "poora patta", "दोबारा", "दुबारा", "फिर से", "ज्यादा गोली", "ज्यादा गोलियां", "ज्यादा दवाई", "ज्यादा ले", "ज्यादा खा", "बहुत सारी गोली", "बहुत सारी गोलियां", "डबल", "एक और", "पूरा पत्ता"]
   twice: ["do baar", "do bar", "do dafa", "दो बार", "दो दफा"]
+  # past-tense words that, next to an extra/twice word, flag a possible extra dose
+  # even when the rest of the "taken" phrase was misheard ("do baar li")
+  took_hint: ["li", "liya", "lee", "khayi", "khaya", "khai", "ली", "लिया", "खाई", "खाया", "खायी"]
 
 vocabulary:
   caregiver: { native: "महेश", roman: "Mahesh" }

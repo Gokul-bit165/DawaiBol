@@ -10,6 +10,8 @@ Read first: `README.md`, `docs/ARCHITECTURE.md`, `docs/CHECKLIST.md` (what is an
 docker compose up --build                      # app on http://localhost:3000
 cd backend && pip install -r requirements-dev.txt && pytest
 cd frontend && npm ci && npm test && npm run build
+# Windows: if every vitest suite fails with "failed to find the current suite",
+# the shell's drive letter is lower case (c:\). Run from C:\ instead.
 ```
 
 ## Where things are
@@ -38,5 +40,5 @@ Open questions that test should answer:
 
 1. Does Chrome report a confidence score for real speech? With synthetic audio it reported none, so no dose could be recorded by voice. If real speech also has none, propose a safe change (for example, requiring two separate replies to agree) and get approval before making it.
 2. How well are Tamil and Hindi recognised? Add commonly misheard forms to the language files, with tests.
-3. "I took it twice" was once heard as "I took a twice" and raised no immediate extra-dose alert. A proposed fix needs review.
+3. "I took it twice" was once heard as "I took a twice". Fixed with maintainer approval on 29 Nov 2026 (`took_hint` lists, possible extra dose with an immediate alert). Check that real misheard forms are covered.
 4. Is a Tamil or Hindi voice available for speech output?

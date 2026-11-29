@@ -47,6 +47,9 @@ lexicon:
   # signs of an extra dose
   extra: ["again", "extra", "double", "too many", "one more", "another"]
   twice: ["twice", "two times"]
+  # past-tense words that, next to an extra/twice word, flag a possible extra dose
+  # even when the rest of the "taken" phrase was misheard ("I took a twice")
+  took_hint: ["took", "taken", "had", "ate", "swallowed"]
 
 vocabulary:
   caregiver: { native: "Mahesh", roman: "Mahesh" }

@@ -155,6 +155,45 @@ def test_doubtful_dose_is_unclear_and_alerts_at_once(text, slot):
     assert text in step.effects[-1].text
 
 
+@pytest.mark.parametrize("text,code", [
+    # Real recognition once heard "I took it twice" as "I took a twice".
+    ("I took a twice", "en-IN"),
+    ("I took twice", "en-IN"),
+    ("I took a two times", "en-IN"),
+    ("I had it again", "en-IN"),
+    ("taken twice", "en-IN"),
+    ("did I take it twice? I took twice", "en-IN"),
+    ("maine do baar li", "hi-IN"),
+    ("do baar khayi", "hi-IN"),
+    ("मैंने दो बार ली", "hi-IN"),
+    ("dobara liya", "hi-IN"),
+    ("ரெண்டு தடவை சாப்பிட்ட", "ta-IN"),
+    ("மறுபடியும் போட்ட", "ta-IN"),
+])
+def test_extra_dose_with_misheard_verb_alerts_at_once_and_never_records_taken(text, code):
+    result = read(text, code=code)
+    assert result.adherence == "unclear" and result.dose_concern == "possible_extra", result
+    for confidence in (0.9, None):
+        step = call(text, code=code, confidence=confidence)
+        assert step.session.state == convo.CLOSED
+        assert recorded(step) == ["unclear"] and alerts(step) == ["unclear"]
+        assert "Possible extra dose" in step.effects[-1].text
+
+
+@pytest.mark.parametrize("text,code", [
+    ("twice", "en-IN"),
+    ("I did not take it twice", "en-IN"),
+    ("no, not twice", "en-IN"),
+    ("say it again", "en-IN"),
+    ("do baar", "hi-IN"),
+    ("do baar nahi li", "hi-IN"),
+    ("yeh goli din mein do baar leni hai kya", "hi-IN"),
+])
+def test_twice_without_a_past_tense_verb_is_not_a_possible_extra_dose(text, code):
+    result = read(text, code=code)
+    assert result.dose_concern is None and result.adherence != "taken", result
+
+
 def test_doubtful_dose_alerts_even_at_low_confidence():
     assert alerts(call("do goli le li", confidence=0.1)) == ["unclear"]
 
