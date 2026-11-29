@@ -196,3 +196,20 @@ export interface MedicationRow {
   row_confirmed: boolean;
   confidence?: number;
 }
+
+export type SpeechPace = "slow" | "normal" | "fast";
+
+export interface CareSettings {
+  morning_time: string;
+  night_time: string;
+  auto_call: boolean;
+  speech_rate: SpeechPace;
+  language: string;
+}
+
+export interface SchedulePreview {
+  auto_call: boolean;
+  language: string;
+  slots: { slot: Slot; time: string; medications: { name: string; strength: string }[] }[];
+  next_call: { slot: Slot; at: string } | null;
+}

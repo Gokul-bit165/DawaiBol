@@ -47,3 +47,14 @@ class ClassifyRequest(Strict):
     language: str = Field("hi-IN", max_length=10)
     source: Literal["mic", "typed"] = "typed"
     confidence: float | None = Field(None, ge=0, le=1)
+
+
+ClockTime = Field(pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")
+
+
+class CareSettings(Strict):
+    morning_time: str = ClockTime
+    night_time: str = ClockTime
+    auto_call: bool
+    speech_rate: Literal["slow", "normal", "fast"]
+    language: str = Field(max_length=10)

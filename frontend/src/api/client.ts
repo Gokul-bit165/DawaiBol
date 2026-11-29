@@ -1,6 +1,6 @@
 import type {
-  CallEventBody, CallView, Dashboard, Evaluation, LanguageList, Medication, MedicationRow,
-  Slot, TestRun, WeeklyReport,
+  CallEventBody, CallView, CareSettings, Dashboard, Evaluation, LanguageList, Medication, MedicationRow,
+  SchedulePreview, Slot, TestRun, WeeklyReport,
 } from "./types";
 
 export class ApiError extends Error {
@@ -32,6 +32,9 @@ async function request<T>(path: string, body?: unknown, method?: string): Promis
 export const api = {
   languages: () => request<LanguageList>("/languages"),
   dashboard: () => request<Dashboard>("/dashboard"),
+  settings: () => request<CareSettings>("/settings"),
+  saveSettings: (settings: CareSettings) => request<CareSettings>("/settings", settings, "PUT"),
+  schedule: () => request<SchedulePreview>("/schedule"),
   sampleExtraction: () =>
     request<{ simulated: boolean; medications: MedicationRow[] }>("/prescriptions/sample-extraction"),
   confirmPrescription: (source: "sample_extraction" | "manual", medications: MedicationRow[]) =>

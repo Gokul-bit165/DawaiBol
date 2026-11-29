@@ -51,10 +51,13 @@ function Countdown({ until, label }: { until: string; label: (seconds: number) =
   return <>{label(Math.max(0, Math.round((Date.parse(until) - now) / 1000)))}</>;
 }
 
-export function CallStage({ controller, patientName, onStart }: {
+export function CallStage({ controller, patientName, onStart, idleText }: {
   controller: ReturnType<typeof useCall>;
   patientName: string;
-  onStart(): void;
+  /** Without it there is no start button: the phone only waits to be rung. */
+  onStart?(): void;
+  /** Shown instead of "ready to ring" while there is no call. */
+  idleText?: React.ReactNode;
 }) {
   const { t } = useI18n();
   const { call, phase, line, interim, engaged, useMic, micProblem, answer, decline, hangUp, listenNow, replay, silence } = controller;
@@ -66,7 +69,7 @@ export function CallStage({ controller, patientName, onStart }: {
   const current = call?.prompts[line >= 0 ? line : call.prompts.length - 1];
 
   const status = (): React.ReactNode => {
-    if (!call) return t("readyToRing", { name: patientName });
+    if (!call) return idleText ?? t("readyToRing", { name: patientName });
     if (call.state === "ringing") return call.attempt > 1 ? t("ringingAgain", { attempt: call.attempt }) : t("incoming");
     if (call.state === "retry_wait" && call.retry_at) {
       return <Countdown until={call.retry_at} label={(seconds) => t("willRetry", { seconds })} />;
@@ -118,7 +121,7 @@ export function CallStage({ controller, patientName, onStart }: {
       )}
 
       <div className="mt-auto flex w-full flex-wrap justify-center gap-3 pt-8">
-        {(!call || !active) && (
+        {onStart && (!call || !active) && (
           <Button size="lg" icon={<Phone size={20} aria-hidden />} onClick={onStart}>
             {t(call ? "newCall" : "startCall")}
           </Button>

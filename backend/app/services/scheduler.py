@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 
 from ..infra.clock import IST, local_date, stamp
 from ..infra.config import DEFAULT_LANGUAGE, Settings
-from . import calls, medicines
+from . import calls, care_settings, medicines
 from .errors import ServiceError
 
 DOSE_TIME_WINDOW = timedelta(minutes=2)
@@ -29,6 +29,9 @@ def tick(db: sqlite3.Connection, settings: Settings, now: datetime) -> None:
 
 
 def _start_due_calls(db: sqlite3.Connection, settings: Settings, now: datetime) -> None:
+    if not care_settings.auto_call(db):
+        return
+    settings = care_settings.effective(db, settings)
     local = now.astimezone(IST)
     date = local_date(now)
     for slot, clock_time in (("morning", settings.morning_time), ("night", settings.night_time)):

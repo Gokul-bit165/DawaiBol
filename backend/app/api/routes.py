@@ -7,9 +7,9 @@ from fastapi import APIRouter, Request
 from ..domain import conversation as convo
 from ..infra.clock import local_date, stamp
 from ..infra.config import DEFAULT_LANGUAGE, load_languages
-from ..services import calls, prescriptions, reports, seed, testlab
+from ..services import calls, care_settings, prescriptions, reports, seed, testlab
 from ..services.errors import NotFound, ServiceError
-from .schemas import CallCreate, CallEvent, ClassifyRequest, PrescriptionConfirm
+from .schemas import CallCreate, CallEvent, CareSettings, ClassifyRequest, PrescriptionConfirm
 
 router = APIRouter(prefix="/api")
 
@@ -50,7 +50,29 @@ def languages() -> dict:
 def dashboard(request: Request) -> dict:
     database, settings, now = context(request)
     with database.transaction() as db:
-        return reports.dashboard(db, settings, now)
+        return reports.dashboard(db, care_settings.effective(db, settings), now)
+
+
+@router.get("/settings")
+def get_settings(request: Request) -> dict:
+    database, settings, _ = context(request)
+    with database.transaction() as db:
+        return care_settings.get(db, settings)
+
+
+@router.put("/settings")
+def save_settings(body: CareSettings, request: Request) -> dict:
+    database, settings, _ = context(request)
+    with database.transaction() as db:
+        care_settings.save(db, body.model_dump())
+        return care_settings.get(db, settings)
+
+
+@router.get("/schedule")
+def schedule(request: Request) -> dict:
+    database, settings, now = context(request)
+    with database.transaction() as db:
+        return care_settings.schedule(db, settings, now)
 
 
 @router.get("/prescriptions/current")
@@ -122,7 +144,8 @@ def acknowledge(alert_id: int, request: Request) -> dict:
 def weekly_report(request: Request, end: date | None = None) -> dict:
     database, settings, now = context(request)
     with database.transaction() as db:
-        return reports.weekly(db, settings, now, end.isoformat() if end else local_date(now))
+        return reports.weekly(db, care_settings.effective(db, settings), now,
+                              end.isoformat() if end else local_date(now))
 
 
 @router.post("/classify")

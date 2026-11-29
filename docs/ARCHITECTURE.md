@@ -18,18 +18,20 @@ Browser (React)                               Backend (FastAPI)
 - `domain/` imports no FastAPI or SQLite.
 - One Uvicorn worker. A small asyncio loop handles retries and dose-time calls.
 - The Home screen polls every 500 ms, so an alert shows within a second while the page is visible.
+- The scheduler reads the caregiver's saved call times and the auto-call switch from the database (`care_settings`); the environment values are only defaults.
+- Two front ends in one app: the caregiver app (everything under the sidebar) and the patient phone at `/phone`, which has no settings and only rings, talks and listens.
 - No LLM, no OCR service, no telephony.
 
 ## 2. Repository structure
 
 ```
 docker-compose.yml  .env.example  README.md
-docs/         ARCHITECTURE.md  CHECKLIST.md  DESIGN.md  screenshots/
+docs/         ARCHITECTURE.md  CHECKLIST.md  DESIGN.md  brand-guidelines.md  screenshots/
 backend/
   app/
     main.py
     api/        routes.py schemas.py
-    services/   calls, medicines, prescriptions, reports, scheduler, seed, testlab
+    services/   calls, care_settings, medicines, prescriptions, reports, scheduler, seed, testlab
     domain/     classifier, conversation, answers, language, normalize, models
     infra/      db, clock, config
     config/     languages/{hi,ta,en}.yaml  testcases.yaml
@@ -73,6 +75,9 @@ All under `/api`, JSON, validated by Pydantic with unknown fields rejected. Erro
 | `GET /health` | Liveness and database check |
 | `GET /languages` | Configured patient languages and their medicine attribute words |
 | `GET /dashboard` | Patient, today's doses, alerts, transcripts, 7-day totals, active call |
+| `GET /settings` | Call times, auto-call switch, speaking speed, patient language (defaults from the environment) |
+| `PUT /settings` | Saves all of the above. Times `HH:MM`, morning at least 60 minutes before night (else 422 `times_too_close`), unknown language 404 |
+| `GET /schedule` | Schedule preview: each slot's time and medicines, and the next automatic call (null when auto-call is off) |
 | `GET /prescriptions/current` | Confirmed medicine table |
 | `GET /prescriptions/sample-extraction` | Fixed rows for the bundled sample, marked simulated |
 | `POST /prescriptions/confirm` | Saves only if every row is confirmed, else 400. Photos never leave the browser |
@@ -148,7 +153,7 @@ Output: urgent (yes or no), adherence (taken, missed, unclear, none), intent (re
 
 1. **Normalize:** lowercase, strip punctuation, collapse repeated letters, fold spelling variants.
 2. **Urgent first**, independent of everything else and applied even at low confidence.
-3. **Extra dose:** "again", "twice", "more" or a tablet count above the schedule. Clear cases are urgent; doubtful or lower counts close as unclear with an immediate alert.
+3. **Extra dose:** "again", "twice", "more" or a tablet count above the schedule. Clear cases are urgent; doubtful or lower counts close as unclear with an immediate alert. So does an extra or twice word next to a past-tense verb when the rest of the "taken" phrase was misheard ("I took a twice").
 4. **Contradiction** ("nahi le li", or both yes and no) or uncertainty: unclear.
 5. **Missed:** "nahi li", "bhool gayi", a plain "nahi".
 6. **Taken:** an explicit phrase or plain "haan" about the dose being asked. Every word must be accounted for, any medicine named must cover all tablets due, and there must be no future, other-day or question marker. Microphone confidence must be at least 0.5.

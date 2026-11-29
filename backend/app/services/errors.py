@@ -15,3 +15,7 @@ class NotFound(ServiceError):
 
 class Conflict(ServiceError):
     status = 409
+
+
+class Invalid(ServiceError):
+    status = 422

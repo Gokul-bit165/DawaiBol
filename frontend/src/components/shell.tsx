@@ -1,5 +1,5 @@
 // App frame: sidebar on wide screens, top bar and bottom tabs on phones.
-import { FileText, FlaskConical, Home, Phone, ClipboardList } from "lucide-react";
+import { ClipboardList, ExternalLink, FileText, FlaskConical, Home, Phone, SlidersHorizontal } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { UI_LANGUAGES, useI18n, type Key } from "../i18n";
@@ -7,7 +7,7 @@ import { Segmented } from "./ui";
 
 export const NAV: { path: string; key: Key; Icon: typeof Home }[] = [
   { path: "/", key: "dashboard", Icon: Home },
-  { path: "/call", key: "call", Icon: Phone },
+  { path: "/settings", key: "callSettings", Icon: SlidersHorizontal },
   { path: "/prescription", key: "prescription", Icon: FileText },
   { path: "/report", key: "report", Icon: ClipboardList },
   { path: "/testlab", key: "testlab", Icon: FlaskConical },
@@ -67,6 +67,12 @@ export function Shell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="mt-auto space-y-3">
+          <a href="/phone" target="_blank" rel="noreferrer"
+            className="flex min-h-12 items-center gap-3 rounded-md border border-line-strong px-3 font-semibold text-ink-2 hover:bg-sunken hover:text-ink">
+            <Phone size={20} aria-hidden />
+            {t("openPhone")}
+            <ExternalLink size={16} aria-hidden className="ml-auto" />
+          </a>
           <p className="text-xs text-ink-3">{t("demoData")}</p>
           <LanguageSwitch />
         </div>

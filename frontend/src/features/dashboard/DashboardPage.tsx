@@ -46,7 +46,7 @@ function Today({ data }: { data: Dashboard }) {
                 <h3 className="font-bold">
                   {t(slot)} <span className="font-normal text-ink-3 tabular-nums">{data.schedule[slot]}</span>
                 </h3>
-                <Link to={`/call?slot=${slot}`} className={buttonClass(answered ? "quiet" : "secondary", "sm")}>
+                <Link to={`/phone?slot=${slot}`} target="_blank" className={buttonClass(answered ? "quiet" : "secondary", "sm")}>
                   <Phone size={16} aria-hidden />
                   {t(answered ? "callAgain" : "startCall")}
                 </Link>
@@ -110,7 +110,7 @@ function Conversations({ calls }: { calls: Dashboard["calls"] }) {
   const [openId, setOpenId] = useState("");
 
   if (!calls.length) {
-    return <EmptyState action={<Link to="/call" className={buttonClass()}>{t("startCall")}</Link>}>{t("noCalls")}</EmptyState>;
+    return <EmptyState action={<Link to="/phone" target="_blank" className={buttonClass()}>{t("openPhone")}</Link>}>{t("noCalls")}</EmptyState>;
   }
   return (
     <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
@@ -148,7 +148,10 @@ function PrescriptionStatus({ prescription }: { prescription: Dashboard["prescri
   return (
     <Section title={t("schedule")}>
       <p className="text-ink-2">{t(key, { date: dateTime(prescription.confirmed_at, locale) })}</p>
-      <Link to="/prescription" className={`${buttonClass("quiet", "sm")} -ml-3 mt-1`}>{t("managePrescription")}</Link>
+      <div className="mt-1 -ml-3 flex flex-wrap gap-1">
+        <Link to="/prescription" className={buttonClass("quiet", "sm")}>{t("managePrescription")}</Link>
+        <Link to="/settings" className={buttonClass("quiet", "sm")}>{t("callSettings")}</Link>
+      </div>
     </Section>
   );
 }
@@ -195,7 +198,7 @@ export default function DashboardPage() {
         {actionError != null && <Notice tone="error">{errorText(t, actionError)}</Notice>}
         {data.active_call && (
           <Notice tone="warn" title={t("callInProgress")}>
-            <Link to="/call" className="font-bold underline underline-offset-4">{t("openCall")}</Link>
+            <Link to="/phone" target="_blank" className="font-bold underline underline-offset-4">{t("openCall")}</Link>
           </Notice>
         )}
       </div>

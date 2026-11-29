@@ -71,9 +71,15 @@ CREATE TABLE IF NOT EXISTS alert (
   created_at TEXT NOT NULL,
   acknowledged_at TEXT
 );
+CREATE TABLE IF NOT EXISTS care_settings (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  morning_time TEXT NOT NULL, night_time TEXT NOT NULL,
+  auto_call INTEGER NOT NULL CHECK (auto_call IN (0, 1)),
+  speech_rate TEXT NOT NULL CHECK (speech_rate IN ('slow', 'normal', 'fast'))
+);
 """
 
-TABLES = ("alert", "utterance", "call", "dose", "medication", "prescription", "patient")
+TABLES = ("care_settings", "alert", "utterance", "call", "dose", "medication", "prescription", "patient")
 
 
 class Database:

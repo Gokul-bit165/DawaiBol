@@ -1,10 +1,11 @@
 # Verification status
 
-What has been tested, and what has not. Last run: 28 November 2026.
+What has been tested, and what has not. Last run: 29 November 2026.
 
 ## Implemented
 
-- Home, Call, Prescription, Report and Test Lab screens
+- Caregiver app: Home, Call settings (times, auto-call, language, speaking speed, schedule preview), Prescription, Report and Test Lab
+- Patient phone at `/phone`: no settings, rings at the saved times, *Ring now* demo button beside it
 - Rule-based classification, call state machine, retries and dose-time calls
 - Hindi, Tamil and English for patient calls and screen text
 - Safety rules tying "taken" to the dose asked, extra-dose detection, dropped tablet versus fall
@@ -16,8 +17,8 @@ What has been tested, and what has not. Last run: 28 November 2026.
 
 | Check | Result |
 | --- | --- |
-| `pytest` (classifier, safety regressions, call engine, API) | 279 passed |
-| `vitest` (speech lifecycle with fake engines, translations, summaries) | 39 passed |
+| `pytest` (classifier, safety regressions, call engine, API, call settings) | 319 passed |
+| `vitest` (speech lifecycle with fake engines, translations, summaries, demo slot) | 42 passed |
 | `tsc --noEmit` and `vite build` | passed |
 
 ## Docker (Windows 11, Docker Desktop)
@@ -51,10 +52,10 @@ Chrome 158 on a PC with **no microphone**. These are not microphone tests.
 | Yes, I took it. | nothing | none | unclear, caregiver alerted |
 | No, I forgot. | no I forgot | none | unclear, caregiver alerted |
 | I feel dizzy. | I feel dizzy | none | **urgent alert** |
-| I took it twice. | I took a twice | none | unclear, no immediate extra-dose alert |
+| I took it twice. | I took a twice | none | unclear, no immediate extra-dose alert (before the 29 Nov fix; now a possible extra dose with an immediate alert) |
 
 - No result carried a confidence score, so no dose was recorded as taken or missed. This may differ with a real microphone.
-- "I took a twice" shows that a misheard verb can lose the extra-dose detection.
+- "I took a twice" showed that a misheard verb could lose the extra-dose detection. Fixed on 29 November: an extra or twice word next to a past-tense verb (`took_hint` in each language file) is now a possible extra dose. The caregiver is told at once and the dose is never recorded as taken. Covered by regression tests in English, Hindi and Tamil. The Tamil `took_hint` stems still need review by a Tamil speaker.
 
 **No microphone, nothing faked:** the setup screen warns, answering shows that the microphone is not working, and the call continues by typing.
 
@@ -62,7 +63,7 @@ Chrome 158 on a PC with **no microphone**. These are not microphone tests.
 
 ## Not verified
 
-- [ ] Real microphone recognition in Tamil, Hindi or English (no microphone was available)
+- [ ] Real microphone recognition in Tamil and Hindi. English: the maintainer reported on 29 November that recognition works once Chrome uses the real microphone (it had been set to *DroidCam Virtual Audio*, which sent silence); the Voice details result line was not yet captured
 - [ ] Whether a real microphone gives confidence scores
 - [ ] Real audio output, and which voices each browser offers
 - [ ] A full call by voice, end to end
@@ -85,5 +86,4 @@ Chrome 158 on a PC with **no microphone**. These are not microphone tests.
 
 - Measure real recognition in all three languages and record misheard phrases and confidence
 - Decide how to treat replies that come with no confidence score
-- Review extra-dose detection when the verb is misheard
 - Check available voices and decide whether recorded audio is needed
