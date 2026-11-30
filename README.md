@@ -26,7 +26,7 @@ It **calls** them at dose time, **listens** to the answer, and tells the **famil
 ![Docker](https://img.shields.io/badge/Docker-one%20command-2496ed?logo=docker&logoColor=white)
 [![GitHub stars](https://img.shields.io/github/stars/Gokul-bit165/DawaiBol?style=social)](https://github.com/Gokul-bit165/DawaiBol/stargazers)
 
-[**Quick start**](#-quick-start) · [**How it works**](#-how-it-works) · [**Safety rules**](#%EF%B8%8F-three-rules-it-never-breaks) · [**Screens**](#-screens) · [**Voice**](#-how-voice-works-internet-required) · [**Develop**](#-develop-without-docker)
+[**Quick start**](#-quick-start) · [**How it works**](#%EF%B8%8F-how-it-works) · [**Safety rules**](#%EF%B8%8F-three-rules-it-never-breaks) · [**Screens**](#-screens) · [**Voice**](#%EF%B8%8F-how-voice-works-internet-required) · [**Develop**](#%EF%B8%8F-develop-without-docker)
 
 </div>
 
@@ -62,7 +62,7 @@ docker compose up --build
 Open **<http://localhost:3000>**. That's it.
 
 - ✅ No API keys and no `.env` file.
-- 🌐 The first build downloads images and packages, so it needs internet. Voice recognition also needs internet (see [How voice works](#-how-voice-works-internet-required)).
+- 🌐 The first build downloads images and packages, so it needs internet. Voice recognition also needs internet (see [How voice works](#%EF%B8%8F-how-voice-works-internet-required)).
 - 💾 Data is kept in a Docker volume across restarts. `docker compose down -v` erases it.
 - 🎤 Use **desktop Chrome** and allow the microphone. Open it as `localhost`: browsers block the microphone on plain-HTTP network addresses.
 
